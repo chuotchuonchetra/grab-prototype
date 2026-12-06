@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KromVolt — គម្រោងផ្លាស់ប្តូរទៅ EV 100% (2W / 3W / 4W)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Khmer:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --grab-green: #00b14f;
+      --grab-green-dark: #008f3f;
+      --grab-green-soft: #e6f7ed;
+      --grab-green-border: #a7e4c1;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --amber-500: #f59e0b;
+      --amber-soft: #fef3c7;
+      --red-600: #dc2626;
+      --red-soft: #fee2e2;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Noto Sans Khmer', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #e2e8f0;
+      color: var(--slate-900);
+      line-height: 1.5;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* Mobile App Container */
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      background: var(--slate-50);
+      min-height: 100vh;
+      box-shadow: 0 12px 40px rgba(15, 23, 42, 0.12);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Sticky Top Header */
+    .app-header {
+      background: var(--slate-900);
+      color: var(--white);
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--grab-green), #059669);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-grab {
+      background: rgba(0, 177, 79, 0.2);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--slate-400);
+      margin-top: 1px;
+    }
+
+    /* Language Pill Toggle */
+    .lang-toggle {
+      display: flex;
+      background: var(--slate-800);
+      border: 1px solid #334155;
+      border-radius: 999px;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--slate-400);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--grab-green);
+      color: var(--white);
+      box-shadow: 0 2px 6px rgba(0, 177, 79, 0.35);
+    }
+
+    /* 2-Tab Navigation */
+    .tab-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      position: sticky;
+      top: 64px;
+      z-index: 40;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 13px 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate-500);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      color: var(--grab-green-dark);
+      border-bottom-color: var(--grab-green);
+      background: #f4fbf7;
+    }
+
+    /* Main Content Area */
+    .content {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: 36px;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    /* Card Component */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .reset-btn {
+      background: var(--grab-green-soft);
+      color: var(--grab-green-dark);
+      border: none;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* Vehicle Selector Grid (2W, 3W, 4W) */
+    .vehicle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .vehicle-card {
+      border: 2px solid var(--slate-200);
+      background: var(--slate-50);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .vehicle-card.active {
+      border-color: var(--grab-green);
+      background: var(--grab-green-soft);
+      box-shadow: 0 4px 12px rgba(0, 177, 79, 0.14);
+    }
+
+    .v-emoji {
+      font-size: 24px;
+      line-height: 1.1;
+    }
+
+    .v-name {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .v-price {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--grab-green-dark);
+    }
+
+    /* 100% Ownership Progress Card */
+    .ownership-banner {
+      background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 6px 18px rgba(6, 78, 59, 0.22);
+    }
+
+    .ownership-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .unlock-badge {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #6ee7b7;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 6px;
+    }
+
+    .unlock-date {
+      font-size: 24px;
+      font-weight: 800;
+      color: #34d399;
+      line-height: 1.2;
+    }
+
+    .unlock-duration {
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .zero-debt-pill {
+      background: #10b981;
+      color: #022c22;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 10px;
+      text-align: center;
+      line-height: 1.25;
+      flex-shrink: 0;
+    }
+
+    /* Stacked 100% Price Bar */
+    .goal-bar-wrap {
+      margin: 12px 0 8px;
+    }
+
+    .goal-bar-track {
+      width: 100%;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .goal-bar-tradein {
+      background: #fbbf24;
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .goal-bar-saved {
+      background: #10b981;
+      height: 100%;
+      transition: width 0.25s ease;
+    }
+
+    .goal-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #e2e8f0;
+      margin-top: 7px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .formula-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .formula-val {
+      font-weight: 800;
+      color: var(--white);
+      font-size: 13px;
+    }
+
+    /* Slider Controls */
+    .slider-group {
+      margin-bottom: 16px;
+    }
+
+    .slider-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .slider-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate-800);
+    }
+
+    .slider-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--slate-900);
+      text-align: right;
+    }
+
+    .slider-val.green {
+      color: var(--grab-green-dark);
+    }
+
+    .slider-val.red {
+      color: var(--red-600);
+    }
+
+    .slider-sub {
+      font-size: 11px;
+      color: var(--slate-500);
+      text-align: right;
+      margin-top: 1px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--slate-200);
+      outline: none;
+      margin: 6px 0;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--grab-green);
+      border: 3px solid var(--white);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--grab-green);
+      border: 3px solid var(--white);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    .slider-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--slate-400);
+    }
+
+    /* Extra Daily Cash Result Banner (Unobstructed) */
+    .profit-banner {
+      background: var(--grab-green-soft);
+      border: 2px solid var(--grab-green);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .profit-left {
+      flex: 1;
+    }
+
+    .profit-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #065f46;
+    }
+
+    .profit-desc {
+      font-size: 11px;
+      color: #047857;
+      margin-top: 2px;
+    }
+
+    .profit-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .profit-daily {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--grab-green-dark);
+      line-height: 1.15;
+    }
+
+    .profit-monthly {
+      font-size: 12px;
+      font-weight: 700;
+      color: #065f46;
+      margin-top: 2px;
+    }
+
+    /* Side-by-Side Comparison Cards */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .compare-box {
+      border-radius: 14px;
+      padding: 12px;
+      border: 1px solid var(--slate-200);
+      background: var(--white);
+    }
+
+    .compare-box.ev {
+      background: var(--slate-900);
+      color: var(--white);
+      border-color: var(--slate-800);
+    }
+
+    .compare-tag {
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .compare-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      margin-bottom: 6px;
+      gap: 4px;
+    }
+
+    .compare-box .compare-row {
+      color: var(--slate-600);
+    }
+
+    .compare-box.ev .compare-row {
+      color: #cbd5e1;
+    }
+
+    .compare-row strong {
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+
+    .compare-box.ev .compare-row strong {
+      color: var(--white);
+    }
+
+    .compare-row strong.pos {
+      color: #34d399;
+    }
+
+    .compare-row strong.neg {
+      color: var(--red-600);
+    }
+
+    .compare-total {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--slate-200);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .compare-box.ev .compare-total {
+      border-top-color: #334155;
+      color: #34d399;
+    }
+
+    /* Tab 2: Battery Guardrail Simulator */
+    .soc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .soc-pill {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .soc-pill.safe {
+      background: var(--grab-green-soft);
+      color: var(--grab-green-dark);
+    }
+
+    .soc-pill.low {
+      background: var(--amber-soft);
+      color: #b45309;
+    }
+
+    .dispatch-status {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .dispatch-status.safe {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+    }
+
+    .dispatch-status.low {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #92400e;
+    }
+
+    /* Charging Hubs List */
+    .hub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hub-item {
+      border: 1.5px solid var(--slate-200);
+      border-radius: 12px;
+      padding: 11px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: var(--white);
+    }
+
+    .hub-item.selected {
+      border-color: var(--grab-green);
+      background: #f4fbf7;
+    }
+
+    .hub-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hub-name {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .hub-status {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--grab-green-soft);
+      color: var(--grab-green-dark);
+    }
+
+    .hub-status.busy {
+      background: var(--amber-soft);
+      color: #b45309;
+    }
+
+    .hub-meta {
+      font-size: 11px;
+      color: var(--slate-500);
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .hub-detail-card {
+      margin-top: 10px;
+      background: var(--slate-900);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 12px;
+    }
+
+    .hub-detail-title {
+      font-weight: 800;
+      color: #34d399;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Sticky Header -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">⚡</div>
+          <div>
+            <div class="brand-title">
+              <span>KromVolt</span>
+              <span class="badge-grab">Grab EV 100%</span>
+            </div>
+            <div class="brand-sub" id="txt-subtitle">គម្រោងផ្លាស់ប្តូរទៅ EV ដោយគ្មានបំណុលធនាគារ</div>
+          </div>
+        </div>
+
+        <div class="lang-toggle" role="group" aria-label="Language Switch">
+          <button type="button" class="lang-btn active" id="btn-lang-km">ខ្មែរ</button>
+          <button type="button" class="lang-btn" id="btn-lang-en">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2-Tab Navigation -->
+    <nav class="tab-bar">
+      <button type="button" class="tab-btn active" id="tab-btn-plan">
+        <span>🎯</span>
+        <span id="txt-tab-plan">គម្រោងផ្លាស់ប្តូរ EV</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-btn-info">
+        <span>🔌</span>
+        <span id="txt-tab-info">ព័ត៌មាន & ស្ថានីយសាក</span>
+      </button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="content">
+      <!-- TAB 1: EV UPGRADE PLAN (100% OWNERSHIP) -->
+      <section class="tab-panel active" id="panel-plan">
+        <!-- Step 1: Vehicle Class Selector -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="txt-select-vehicle">១. ជ្រើសរើសប្រភេទយានយន្ត Grab របស់អ្នក</h2>
+          </div>
+          <div class="vehicle-grid">
+            <div class="vehicle-card" data-vehicle="2w" id="vcard-2w">
+              <div class="v-emoji">🛵</div>
+              <div class="v-name" id="txt-v2w-name">ម៉ូតូ (2W)</div>
+              <div class="v-price">$1,200</div>
+            </div>
+            <div class="vehicle-card active" data-vehicle="3w" id="vcard-3w">
+              <div class="v-emoji">🛺</div>
+              <div class="v-name" id="txt-v3w-name">កង់បី (3W)</div>
+              <div class="v-price">$4,800</div>
+            </div>
+            <div class="vehicle-card" data-vehicle="4w" id="vcard-4w">
+              <div class="v-emoji">🚗</div>
+              <div class="v-name" id="txt-v4w-name">រថយន្ត (4W)</div>
+              <div class="v-price">$16,500</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 100% Ownership Unlock Date & Progress Banner -->
+        <div class="ownership-banner">
+          <div class="ownership-top">
+            <div>
+              <span class="unlock-badge" id="txt-unlock-badge">📅 ខែទទួលបាន EV កម្មសិទ្ធិ 100%</span>
+              <div class="unlock-date" id="val-unlock-month">កញ្ញា 2028</div>
+              <div class="unlock-duration" id="val-unlock-duration">រយៈពេល 20 ខែ (600 ថ្ងៃ) • ចាប់ពី ខែធ្នូ 2026</div>
+            </div>
+            <div class="zero-debt-pill" id="txt-zero-debt">
+              កម្មសិទ្ធិ 100%<br />គ្មានបំណុលធនាគារ
+            </div>
+          </div>
+
+          <!-- Visual 100% Price Breakdown Bar -->
+          <div class="goal-bar-wrap">
+            <div class="goal-bar-track">
+              <div class="goal-bar-tradein" id="bar-tradein" style="width: 37.5%;"></div>
+              <div class="goal-bar-saved" id="bar-goal" style="width: 62.5%;"></div>
+            </div>
+            <div class="goal-legend">
+              <div class="legend-item">
+                <span class="dot" style="background:#fbbf24;"></span>
+                <span id="txt-leg-tradein">ដោះដូរយានយន្តចាស់: $1,800 (38%)</span>
+              </div>
+              <div class="legend-item">
+                <span class="dot" style="background:#10b981;"></span>
+                <span id="txt-leg-goal">គោលដៅបំពេញបន្ថែម: $3,000 (62%)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="formula-box">
+            <span id="txt-formula-label">តម្លៃ EV ពេញ 100% − តម្លៃដោះដូរ = គោលដៅសរុប</span>
+            <span class="formula-val" id="val-remaining-goal">$3,000 (12,000,000 ៛)</span>
+          </div>
+        </div>
+
+        <!-- Step 2: Sliders for Daily Earnings, Fuel, Trade-In & Daily Upgrade Goal -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="txt-adjust-title">២. កែសម្រួលចំណូល ចំណាយ និងគោលដៅប្រចាំថ្ងៃ</h2>
+            <button type="button" class="reset-btn" id="btn-reset">កំណត់ឡើងវិញ</button>
+          </div>
+
+          <!-- Slider 1: Daily Gross Grab Earnings -->
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <span class="slider-label" id="txt-lbl-earnings">ចំណូលសរុបប្រចាំថ្ងៃពី Grab</span>
+              <div>
+                <div class="slider-val" id="val-earnings">100,000 KHR</div>
+              </div>
+            </div>
+            <input type="range" id="rng-earnings" min="40000" max="250000" step="5000" value="100000" />
+            <div class="slider-ticks">
+              <span id="tick-earn-min">40,000</span>
+              <span id="tick-earn-mid">100,000</span>
+              <span id="tick-earn-max">250,000</span>
+            </div>
+          </div>
+
+          <!-- Slider 2: Current Daily Gas / LPG Cost -->
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <span class="slider-label" id="txt-lbl-fuel">ចំណាយហ្គាស / សាំង ប្រចាំថ្ងៃបច្ចុប្បន្ន</span>
+              <div>
+                <div class="slider-val red" id="val-fuel">20,000 KHR</div>
+                <div class="slider-sub" id="val-distance">ចម្ងាយបើកបរប្រហែល ~100 km/ថ្ងៃ</div>
+              </div>
+            </div>
+            <input type="range" id="rng-fuel" min="5000" max="60000" step="1000" value="20000" />
+            <div class="slider-ticks">
+              <span id="tick-fuel-min">5,000</span>
+              <span id="tick-fuel-mid">20,000</span>
+              <span id="tick-fuel-max">60,000</span>
+            </div>
+          </div>
+
+          <!-- Slider 3: Old Vehicle Trade-In Value -->
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <span class="slider-label" id="txt-lbl-tradein">តម្លៃដោះដូរយានយន្តចាស់របស់អ្នក</span>
+              <div>
+                <div class="slider-val green" id="val-tradein">$1,800</div>
+                <div class="slider-sub" id="val-tradein-khr">ស្មើនឹង 7,200,000 KHR</div>
+              </div>
+            </div>
+            <input type="range" id="rng-tradein" min="1000" max="2400" step="50" value="1800" />
+            <div class="slider-ticks">
+              <span id="tick-trade-min">$1,000</span>
+              <span id="tick-trade-mid">$1,800</span>
+              <span id="tick-trade-max">$2,400</span>
+            </div>
+          </div>
+
+          <!-- Slider 4: Daily EV Upgrade Goal Contribution -->
+          <div class="slider-group">
+            <div class="slider-label-row">
+              <span class="slider-label" id="txt-lbl-daily-goal">ទឹកប្រាក់កំណត់គោលដៅ EV ប្រចាំថ្ងៃ</span>
+              <div>
+                <div class="slider-val green" id="val-daily-goal">20,000 KHR / ថ្ងៃ</div>
+                <div class="slider-sub" id="val-daily-goal-usd">($5.00 / ថ្ងៃ តាមរយៈ Grab Wallet / KHQR)</div>
+              </div>
+            </div>
+            <input type="range" id="rng-daily-goal" min="5000" max="60000" step="1000" value="20000" />
+            <div class="slider-ticks">
+              <span id="tick-goal-min">5,000</span>
+              <span id="tick-goal-mid">20,000</span>
+              <span id="tick-goal-max">60,000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Extra Cash in Pocket AFTER 100% EV Ownership -->
+        <div class="profit-banner">
+          <div class="profit-left">
+            <div class="profit-title" id="txt-profit-title">ប្រាក់ចំណេញសល់បន្ថែមក្នុងហោប៉ៅ</div>
+            <div class="profit-desc" id="txt-profit-desc">ក្រោយទទួលបាន EV កម្មសិទ្ធិ 100% (គ្មានបង់រំលស់បន្ត!)</div>
+          </div>
+          <div class="profit-right">
+            <div class="profit-daily" id="val-extra-daily">+25,500 KHR</div>
+            <div class="profit-monthly" id="val-extra-monthly">+765,000 ៛ / ខែ</div>
+          </div>
+        </div>
+
+        <!-- Daily Cash-Flow Comparison (Before vs. After 100% Owned EV) -->
+        <div class="compare-grid">
+          <!-- Gas/LPG Box -->
+          <div class="compare-box">
+            <div class="compare-tag">
+              <span>🔴</span>
+              <span id="txt-cmp-gas-title">យានយន្តសាំង/ហ្គាសបច្ចុប្បន្ន</span>
+            </div>
+            <div class="compare-row">
+              <span id="txt-cmp-g-inc">ចំណូលសរុប:</span>
+              <strong id="val-g-inc">100,000</strong>
+            </div>
+            <div class="compare-row">
+              <span id="txt-cmp-g-comm">កម្រៃជើងសារ Grab:</span>
+              <strong class="neg" id="val-g-comm">-25,000</strong>
+            </div>
+            <div class="compare-row">
+              <span id="txt-cmp-g-fuel">ថ្លៃហ្គាស/សាំង:</span>
+              <strong class="neg" id="val-g-fuel">-20,000</strong>
+            </div>
+            <div class="compare-row">
+              <span id="txt-cmp-g-maint">ថែទាំម៉ាស៊ីន:</span>
+              <strong class="neg" id="val-g-maint">-5,000</strong>
+            </div>
+            <div class="compare-total">
+              <span id="txt-cmp-g-net">ប្រាក់សល់ប្រចាំថ្ងៃ:</span>
+              <span id="val-g-net">50,000 ៛</span>
+            </div>
+          </div>
+
+          <!-- 100% Owned EV Box -->
+          <div class="compare-box ev">
+            <div class="compare-tag">
+              <span>🟢</span>
+              <span id="txt-cmp-ev-title">EV កម្មសិទ្ធិ 100%</span>
+            </div>
+            <div class="compare-row">
+              <span id="txt-cmp-e-inc">ចំណូល (+10% អាទិភាព):</span>
+              <strong class="pos" id="val-e-inc">110,000</strong>
+            </div>
+            <div class="compare-row">
+              <span id="txt-cmp-e-comm">កម្រៃជើងសារ Grab:</span>
+              <strong id="val-e-comm">-27,500</strong>
+            </div>
+            <div class="compare-row">
+              <span id="txt-cmp-e-charge">ថ្លៃសាកភ្លើង EV:</span>
+              <strong id="val-e-charge">-6,000</strong>
+            </div>
+            <div class="compare-row">
+              <span id="txt-cmp-e-loan">បង់រំលស់ / ថែទាំ:</span>
+              <strong class="pos" id="val-e-loan">0 / -1,000</strong>
+            </div>
+            <div class="compare-total">
+              <span id="txt-cmp-e-net">ប្រាក់សល់ប្រចាំថ្ងៃ:</span>
+              <span id="val-e-net">75,500 ៛</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: EV INFO & CHARGING STATIONS -->
+      <section class="tab-panel" id="panel-info">
+        <!-- Smart Battery Dispatch Guardrail Simulator -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="txt-guard-title">🛡️ ប្រព័ន្ធការពារអស់ថ្មឆ្លាតវៃ (Smart Dispatch)</h2>
+          </div>
+
+          <div class="soc-header">
+            <span style="font-size:13px; font-weight:700;" id="txt-soc-label">កម្រិតថ្ម EV បច្ចុប្បន្ន:</span>
+            <span class="soc-pill safe" id="val-soc-pill">65% (ធម្មតា)</span>
+          </div>
+
+          <input type="range" id="rng-soc" min="5" max="100" step="5" value="65" />
+          <div class="slider-ticks">
+            <span>5%</span>
+            <span style="color:#b45309; font-weight:700;">25% (កម្រិតការពារ)</span>
+            <span>100%</span>
+          </div>
+
+          <div class="dispatch-status safe" id="val-dispatch-msg">
+            ✅ <strong>ទទួលការកក់គ្រប់ចម្ងាយ៖</strong> ថ្មនៅច្រើនគ្រប់គ្រាន់ Grab ផ្តល់អាទិភាពការងារជូនអ្នកជាធម្មតា ទាំងក្នុងក្រុង និងជាយក្រុង។
+          </div>
+        </div>
+
+        <!-- Phnom Penh EV Charging Hubs Explorer -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title" id="txt-hubs-title">📍 ស្ថានីយសាកភ្លើង EV នៅភ្នំពេញ (KromVolt QR)</h2>
+          </div>
+
+          <div class="hub-list" id="hub-list-container"></div>
+
+          <div class="hub-detail-card" id="hub-detail-box">
+            <div class="hub-detail-title" id="hub-detail-name">BKK1 — ផ្លូវប៉ាស្ទ័រ (St. 51)</div>
+            <div id="hub-detail-desc">តម្លៃពិសេសសម្រាប់អ្នកបើកបរ Grab៖ 950 KHR/kWh • សាកពេញចំណាយប្រហែល 6,000 KHR • មានកន្លែងសម្រាក និង Wi-Fi។</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Exchange rate: $1 USD = 4,000 KHR
+      var KHR_PER_USD = 4000;
+
+      // Start date: December 2026 (Year 2026, Month index 11)
+      var START_YEAR = 2026;
+      var START_MONTH_INDEX = 11;
+
+      var MONTHS_KM = [
+        'មករា', 'កុម្ភៈ', 'មីនា', 'មេសា', 'ឧសភា', 'មិថុនា',
+        'កក្កដា', 'សីហា', 'កញ្ញា', 'តុលា', 'វិច្ឆិកា', 'ធ្នូ'
+      ];
+
+      var MONTHS_EN = [
+        'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+        'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'
+      ];
+
+      // Vehicle Presets (100% EV Ownership Target = evPriceUsd - tradeInUsd)
+      var VEHICLES = {
+        '2w': {
+          evPriceUsd: 1200,
+          defaultTradeIn: 450,
+          tradeMin: 200,
+          tradeMax: 700,
+          tradeStep: 25,
+          defaultEarnings: 55000,
+          earnMin: 25000,
+          earnMax: 120000,
+          earnStep: 5000,
+          defaultFuel: 10000,
+          fuelMin: 4000,
+          fuelMax: 25000,
+          fuelStep: 1000,
+          defaultDailyGoal: 10000,
+          goalMin: 3000,
+          goalMax: 30000,
+          goalStep: 1000,
+          evChargeKhr: 2500,
+          gasMaintKhr: 2000,
+          evMaintKhr: 500,
+          kmPer1000KhrFuel: 6
+        },
+        '3w': {
+          evPriceUsd: 4800,
+          defaultTradeIn: 1800,
+          tradeMin: 1000,
+          tradeMax: 2400,
+          tradeStep: 50,
+          defaultEarnings: 100000,
+          earnMin: 40000,
+          earnMax: 220000,
+          earnStep: 5000,
+          defaultFuel: 20000,
+          fuelMin: 8000,
+          fuelMax: 45000,
+          fuelStep: 1000,
+          defaultDailyGoal: 20000,
+          goalMin: 5000,
+          goalMax: 60000,
+          goalStep: 1000,
+          evChargeKhr: 6000,
+          gasMaintKhr: 5000,
+          evMaintKhr: 1000,
+          kmPer1000KhrFuel: 5
+        },
+        '4w': {
+          evPriceUsd: 16500,
+          defaultTradeIn: 6000,
+          tradeMin: 3500,
+          tradeMax: 9000,
+          tradeStep: 250,
+          defaultEarnings: 180000,
+          earnMin: 80000,
+          earnMax: 350000,
+          earnStep: 10000,
+          defaultFuel: 40000,
+          fuelMin: 15000,
+          fuelMax: 80000,
+          fuelStep: 2000,
+          defaultDailyGoal: 40000,
+          goalMin: 10000,
+          goalMax: 120000,
+          goalStep: 2000,
+          evChargeKhr: 12000,
+          gasMaintKhr: 10000,
+          evMaintKhr: 2000,
+          kmPer1000KhrFuel: 3.5
+        }
+      };
+
+      // Phnom Penh Charging Hubs
+      var HUBS = [
+        {
+          id: 'bkk1',
+          nameKm: 'BKK1 — ផ្លូវប៉ាស្ទ័រ (St. 51)',
+          nameEn: 'BKK1 — Pasteur St. (St. 51)',
+          statusKm: 'ទំនេរ 4/6 ក្បាលសាក',
+          statusEn: '4/6 Bays Open',
+          busy: false,
+          power: 'DC Fast 60kW + AC 22kW',
+          rate: '950 KHR/kWh',
+          detailKm: 'តម្លៃពិសេសសម្រាប់អ្នកបើកបរ Grab៖ 950 KHR/kWh • ស្កេនបង់ប្រាក់តាម KromVolt QR តែមួយ • មានកន្លែងសម្រាក និងបន្ទប់ទឹក។',
+          detailEn: 'Grab Fleet Rate: 950 KHR/kWh • Pay via unified KromVolt QR • Driver rest area & restroom on site.'
+        },
+        {
+          id: 'ttp',
+          nameKm: 'ទួលទំពូង (Toul Tompoung)',
+          nameEn: 'Toul Tompoung (Russian Market)',
+          statusKm: 'ទំនេរ 3/4 ក្បាលសាក',
+          statusEn: '3/4 Bays Open',
+          busy: false,
+          power: 'DC Fast 40kW',
+          rate: '950 KHR/kWh',
+          detailKm: 'ទីតាំងជិតផ្សារទួលទំពូង • សាកពី 20% ដល់ 80% ចំណាយពេលត្រឹម 35 នាទី។',
+          detailEn: 'Located near Russian Market • Charges 20% to 80% in just 35 minutes.'
+        },
+        {
+          id: 'russian',
+          nameKm: 'មហាវិថីសហព័ន្ធរុស្ស៊ី (Russian Blvd)',
+          nameEn: 'Russian Blvd (Airport Corridor)',
+          statusKm: 'ទំនេរ 5/8 ក្បាលសាក',
+          statusEn: '5/8 Bays Open',
+          busy: false,
+          power: 'DC Ultra 120kW',
+          rate: '980 KHR/kWh',
+          detailKm: 'ស្ថានីយធំតាមផ្លូវទៅព្រលានយន្តហោះ • ស័ក្តិសមសម្រាប់ 2W, 3W និង 4W Grab ទាំងអស់។',
+          detailEn: 'High-capacity hub along Airport corridor • Supports 2W, 3W, and 4W Grab vehicles.'
+        },
+        {
+          id: 'sensok',
+          nameKm: 'សែនសុខ (Aeon 2 / Camko)',
+          nameEn: 'Sen Sok (Aeon 2 / Camko)',
+          statusKm: 'កំពុងមមាញឹក (1/4)',
+          statusEn: 'Busy (1/4 Open)',
+          busy: true,
+          power: 'DC Fast 60kW',
+          rate: '950 KHR/kWh',
+          detailKm: 'ស្ថានីយភាគខាងជើងភ្នំពេញ • នៅជាប់មជ្ឈមណ្ឌលដោះដូរ និងថែទាំ EV KromVolt។',
+          detailEn: 'North Phnom Penh hub • Adjacent to KromVolt EV trade-in & service center.'
+        },
+        {
+          id: 'riverside',
+          nameKm: 'មាត់ទន្លេ (Riverside / Sisowath)',
+          nameEn: 'Riverside (Sisowath Quay)',
+          statusKm: 'ទំនេរ 2/4 ក្បាលសាក',
+          statusEn: '2/4 Bays Open',
+          busy: false,
+          power: 'AC 22kW + 2W Swap',
+          rate: '920 KHR/kWh',
+          detailKm: 'តម្លៃសាកពេលយប់ទាបបំផុត 920 KHR/kWh • ងាយស្រួលសម្រាប់អ្នករត់ភ្ញៀវតំបន់មាត់ទន្លេ។',
+          detailEn: 'Lowest off-peak rate at 920 KHR/kWh • Ideal for Riverside & central staging.'
+        },
+        {
+          id: 'chbarampov',
+          nameKm: 'ច្បារអំពៅ (National Road 1)',
+          nameEn: 'Chbar Ampov (National Road 1)',
+          statusKm: 'ទំនេរ 3/4 ក្បាលសាក',
+          statusEn: '3/4 Bays Open',
+          busy: false,
+          power: 'DC Fast 60kW',
+          rate: '950 KHR/kWh',
+          detailKm: 'ច្រកចេញផ្លូវជាតិលេខ 1 • ជួយការពារកុំឱ្យអស់ថ្មពេលដឹកភ្ញៀវឆ្លងស្ពានព្រះមុនីវង្ស។',
+          detailEn: 'National Road 1 gateway • Prevents range anxiety for trips crossing Monivong Bridge.'
+        }
+      ];
+
+      // App State (Khmer default)
+      var state = {
+        lang: 'km',
+        activeTab: 'plan',
+        vehicle: '3w',
+        earnings: VEHICLES['3w'].defaultEarnings,
+        fuel: VEHICLES['3w'].defaultFuel,
+        tradeIn: VEHICLES['3w'].defaultTradeIn,
+        dailyGoal: VEHICLES['3w'].defaultDailyGoal,
+        soc: 65,
+        selectedHubId: 'bkk1'
+      };
+
+      // Helper: Format Number with Commas
+      function fmt(num) {
+        return Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      }
+
+      // DOM References
+      var els = {
+        btnLangKm: document.getElementById('btn-lang-km'),
+        btnLangEn: document.getElementById('btn-lang-en'),
+        tabBtnPlan: document.getElementById('tab-btn-plan'),
+        tabBtnInfo: document.getElementById('tab-btn-info'),
+        panelPlan: document.getElementById('panel-plan'),
+        panelInfo: document.getElementById('panel-info'),
+        vcards: document.querySelectorAll('.vehicle-card'),
+        btnReset: document.getElementById('btn-reset'),
+
+        rngEarnings: document.getElementById('rng-earnings'),
+        rngFuel: document.getElementById('rng-fuel'),
+        rngTradein: document.getElementById('rng-tradein'),
+        rngDailyGoal: document.getElementById('rng-daily-goal'),
+        rngSoc: document.getElementById('rng-soc'),
+
+        valEarnings: document.getElementById('val-earnings'),
+        valFuel: document.getElementById('val-fuel'),
+        valDistance: document.getElementById('val-distance'),
+        valTradein: document.getElementById('val-tradein'),
+        valTradeinKhr: document.getElementById('val-tradein-khr'),
+        valDailyGoal: document.getElementById('val-daily-goal'),
+        valDailyGoalUsd: document.getElementById('val-daily-goal-usd'),
+
+        valUnlockMonth: document.getElementById('val-unlock-month'),
+        valUnlockDuration: document.getElementById('val-unlock-duration'),
+        barTradein: document.getElementById('bar-tradein'),
+        barGoal: document.getElementById('bar-goal'),
+        txtLegTradein: document.getElementById('txt-leg-tradein'),
+        txtLegGoal: document.getElementById('txt-leg-goal'),
+        valRemainingGoal: document.getElementById('val-remaining-goal'),
+
+        valExtraDaily: document.getElementById('val-extra-daily'),
+        valExtraMonthly: document.getElementById('val-extra-monthly'),
+
+        valGInc: document.getElementById('val-g-inc'),
+        valGComm: document.getElementById('val-g-comm'),
+        valGFuel: document.getElementById('val-g-fuel'),
+        valGMaint: document.getElementById('val-g-maint'),
+        valGNet: document.getElementById('val-g-net'),
+
+        valEInc: document.getElementById('val-e-inc'),
+        valEComm: document.getElementById('val-e-comm'),
+        valECharge: document.getElementById('val-e-charge'),
+        valELoan: document.getElementById('val-e-loan'),
+        valENet: document.getElementById('val-e-net'),
+
+        valSocPill: document.getElementById('val-soc-pill'),
+        valDispatchMsg: document.getElementById('val-dispatch-msg'),
+        hubListContainer: document.getElementById('hub-list-container'),
+        hubDetailName: document.getElementById('hub-detail-name'),
+        hubDetailDesc: document.getElementById('hub-detail-desc')
+      };
+
+      // Configure Slider Bounds for Selected Vehicle
+      function applyVehicleBounds(vKey, resetValues) {
+        var cfg = VEHICLES[vKey];
+
+        els.rngEarnings.min = cfg.earnMin;
+        els.rngEarnings.max = cfg.earnMax;
+        els.rngEarnings.step = cfg.earnStep;
+
+        els.rngFuel.min = cfg.fuelMin;
+        els.rngFuel.max = cfg.fuelMax;
+        els.rngFuel.step = cfg.fuelStep;
+
+        els.rngTradein.min = cfg.tradeMin;
+        els.rngTradein.max = cfg.tradeMax;
+        els.rngTradein.step = cfg.tradeStep;
+
+        els.rngDailyGoal.min = cfg.goalMin;
+        els.rngDailyGoal.max = cfg.goalMax;
+        els.rngDailyGoal.step = cfg.goalStep;
+
+        document.getElementById('tick-earn-min').textContent = fmt(cfg.earnMin);
+        document.getElementById('tick-earn-mid').textContent = fmt(cfg.defaultEarnings);
+        document.getElementById('tick-earn-max').textContent = fmt(cfg.earnMax);
+
+        document.getElementById('tick-fuel-min').textContent = fmt(cfg.fuelMin);
+        document.getElementById('tick-fuel-mid').textContent = fmt(cfg.defaultFuel);
+        document.getElementById('tick-fuel-max').textContent = fmt(cfg.fuelMax);
+
+        document.getElementById('tick-trade-min').textContent = '$' + fmt(cfg.tradeMin);
+        document.getElementById('tick-trade-mid').textContent = '$' + fmt(cfg.defaultTradeIn);
+        document.getElementById('tick-trade-max').textContent = '$' + fmt(cfg.tradeMax);
+
+        document.getElementById('tick-goal-min').textContent = fmt(cfg.goalMin);
+        document.getElementById('tick-goal-mid').textContent = fmt(cfg.defaultDailyGoal);
+        document.getElementById('tick-goal-max').textContent = fmt(cfg.goalMax);
+
+        if (resetValues) {
+          state.earnings = cfg.defaultEarnings;
+          state.fuel = cfg.defaultFuel;
+          state.tradeIn = cfg.defaultTradeIn;
+          state.dailyGoal = cfg.defaultDailyGoal;
+        }
+
+        els.rngEarnings.value = state.earnings;
+        els.rngFuel.value = state.fuel;
+        els.rngTradein.value = state.tradeIn;
+        els.rngDailyGoal.value = state.dailyGoal;
+      }
+
+      // Render Static UI Translations
+      function renderTranslations() {
+        var isKm = state.lang === 'km';
+        document.documentElement.lang = isKm ? 'km' : 'en';
+
+        els.btnLangKm.classList.toggle('active', isKm);
+        els.btnLangEn.classList.toggle('active', !isKm);
+
+        document.getElementById('txt-subtitle').textContent = isKm
+          ? 'គម្រោងផ្លាស់ប្តូរទៅ EV ដោយគ្មានបំណុលធនាគារ'
+          : '100% Debt-Free EV Ownership Path';
+
+        document.getElementById('txt-tab-plan').textContent = isKm
+          ? 'គម្រោងផ្លាស់ប្តូរ EV'
+          : 'EV Upgrade Plan';
+
+        document.getElementById('txt-tab-info').textContent = isKm
+          ? 'ព័ត៌មាន & ស្ថានីយសាក'
+          : 'EV Info & Chargers';
+
+        document.getElementById('txt-select-vehicle').textContent = isKm
+          ? '១. ជ្រើសរើសប្រភេទយានយន្ត Grab របស់អ្នក'
+          : '1. Select Your Grab Vehicle Class';
+
+        document.getElementById('txt-v2w-name').textContent = isKm ? 'ម៉ូតូ (2W)' : '2W Moto';
+        document.getElementById('txt-v3w-name').textContent = isKm ? 'កង់បី (3W)' : '3W Tuk-Tuk';
+        document.getElementById('txt-v4w-name').textContent = isKm ? 'រថយន្ត (4W)' : '4W Car';
+
+        document.getElementById('txt-unlock-badge').textContent = isKm
+          ? '📅 ខែទទួលបាន EV កម្មសិទ្ធិ 100%'
+          : '📅 100% EV Ownership Unlock Date';
+
+        document.getElementById('txt-zero-debt').innerHTML = isKm
+          ? 'កម្មសិទ្ធិ 100%<br />គ្មានបំណុលធនាគារ'
+          : '100% Owned<br />Zero Bank Loan';
+
+        document.getElementById('txt-formula-label').textContent = isKm
+          ? 'តម្លៃ EV ពេញ 100% − ដោះដូរចាស់ = គោលដៅបន្ថែម'
+          : '100% EV Price − Trade-In = Goal Needed';
+
+        document.getElementById('txt-adjust-title').textContent = isKm
+          ? '២. កែសម្រួលចំណូល ចំណាយ និងគោលដៅប្រចាំថ្ងៃ'
+          : '2. Adjust Your Daily Numbers & Upgrade Goal';
+
+        document.getElementById('btn-reset').textContent = isKm ? 'កំណត់ឡើងវិញ' : 'Reset';
+
+        document.getElementById('txt-lbl-earnings').textContent = isKm
+          ? 'ចំណូលសរុបប្រចាំថ្ងៃពី Grab'
+          : 'Daily Gross Grab Earnings';
+
+        document.getElementById('txt-lbl-fuel').textContent = isKm
+          ? 'ចំណាយហ្គាស / សាំង ប្រចាំថ្ងៃបច្ចុប្បន្ន'
+          : 'Current Daily Gas / LPG Cost';
+
+        document.getElementById('txt-lbl-tradein').textContent = isKm
+          ? 'តម្លៃដោះដូរយានយន្តចាស់របស់អ្នក'
+          : 'Old Vehicle Trade-In Value';
+
+        document.getElementById('txt-lbl-daily-goal').textContent = isKm
+          ? 'ទឹកប្រាក់កំណត់គោលដៅ EV ប្រចាំថ្ងៃ'
+          : 'Daily EV Upgrade Goal Contribution';
+
+        document.getElementById('txt-profit-title').textContent = isKm
+          ? 'ប្រាក់ចំណេញសល់បន្ថែមក្នុងហោប៉ៅ'
+          : 'EXTRA CASH IN YOUR POCKET';
+
+        document.getElementById('txt-profit-desc').textContent = isKm
+          ? 'ក្រោយទទួលបាន EV កម្មសិទ្ធិ 100% (គ្មានបង់រំលស់បន្ត!)'
+          : 'Once 100% EV is unlocked (Zero loan payments!)';
+
+        document.getElementById('txt-cmp-gas-title').textContent = isKm
+          ? 'យានយន្តសាំង/ហ្គាសបច្ចុប្បន្ន'
+          : 'Current Gas/LPG';
+
+        document.getElementById('txt-cmp-g-inc').textContent = isKm ? 'ចំណូលសរុប:' : 'Gross Income:';
+        document.getElementById('txt-cmp-g-comm').textContent = isKm ? 'កម្រៃ Grab (25%):' : 'Grab Fee (25%):';
+        document.getElementById('txt-cmp-g-fuel').textContent = isKm ? 'ថ្លៃហ្គាស/សាំង:' : 'Gas/LPG Fuel:';
+        document.getElementById('txt-cmp-g-maint').textContent = isKm ? 'ថែទាំម៉ាស៊ីន:' : 'Engine Upkeep:';
+        document.getElementById('txt-cmp-g-net').textContent = isKm ? 'ប្រាក់សល់/ថ្ងៃ:' : 'Net/Day:';
+
+        document.getElementById('txt-cmp-ev-title').textContent = isKm
+          ? 'EV កម្មសិទ្ធិ 100%'
+          : '100% Owned EV';
+
+        document.getElementById('txt-cmp-e-inc').textContent = isKm ? 'ចំណូល (+10% អាទិភាព):' : 'Income (+10% EV):';
+        document.getElementById('txt-cmp-e-comm').textContent = isKm ? 'កម្រៃ Grab (25%):' : 'Grab Fee (25%):';
+        document.getElementById('txt-cmp-e-charge').textContent = isKm ? 'ថ្លៃសាកភ្លើង EV:' : 'EV Charging:';
+        document.getElementById('txt-cmp-e-loan').textContent = isKm ? 'បំណុល / ថែទាំ:' : 'Loan / Upkeep:';
+        document.getElementById('txt-cmp-e-net').textContent = isKm ? 'ប្រាក់សល់/ថ្ងៃ:' : 'Net/Day:';
+
+        document.getElementById('txt-guard-title').textContent = isKm
+          ? '🛡️ ប្រព័ន្ធការពារអស់ថ្មឆ្លាតវៃ (Smart Dispatch)'
+          : '🛡️ Smart Battery Dispatch Guardrail';
+
+        document.getElementById('txt-soc-label').textContent = isKm
+          ? 'កម្រិតថ្ម EV បច្ចុប្បន្ន:'
+          : 'Current EV Battery Level:';
+
+        document.getElementById('txt-hubs-title').textContent = isKm
+          ? '📍 ស្ថានីយសាកភ្លើង EV នៅភ្នំពេញ (KromVolt QR)'
+          : '📍 Phnom Penh EV Charging Hubs (KromVolt QR)';
+      }
+
+      // Calculate & Render All Numbers
+      function updateCalculations() {
+        var isKm = state.lang === 'km';
+        var cfg = VEHICLES[state.vehicle];
+
+        // 1. 100% EV Ownership Calculation (Zero Bank Loan)
+        var evFullPriceUsd = cfg.evPriceUsd;
+        var tradeInUsd = Math.min(state.tradeIn, evFullPriceUsd);
+        var remainingGoalUsd = Math.max(0, evFullPriceUsd - tradeInUsd);
+        var remainingGoalKhr = remainingGoalUsd * KHR_PER_USD;
+
+        var tradeInPct = Math.round((tradeInUsd / evFullPriceUsd) * 100);
+        var goalPct = 100 - tradeInPct;
+
+        // Days & Months needed to reach 100% ownership
+        var totalDays = remainingGoalKhr > 0 ? Math.ceil(remainingGoalKhr / state.dailyGoal) : 0;
+        var totalMonths = Math.max(1, Math.ceil(totalDays / 30));
+
+        // Calculate target calendar month starting from December 2026
+        var targetTotalMonths = START_MONTH_INDEX + totalMonths;
+        var unlockYear = START_YEAR + Math.floor(targetTotalMonths / 12);
+        var unlockMonthIdx = targetTotalMonths % 12;
+        var unlockMonthStr = isKm
+          ? MONTHS_KM[unlockMonthIdx] + ' ' + unlockYear
+          : MONTHS_EN[unlockMonthIdx] + ' ' + unlockYear;
+
+        els.valUnlockMonth.textContent = unlockMonthStr;
+        els.valUnlockDuration.textContent = isKm
+          ? 'រយៈពេល ' + totalMonths + ' ខែ (' + fmt(totalDays) + ' ថ្ងៃ) • ចាប់ពី ខែធ្នូ 2026'
+          : totalMonths + ' Months (' + fmt(totalDays) + ' days) • Starting Dec 2026';
+
+        els.barTradein.style.width = tradeInPct + '%';
+        els.barGoal.style.width = goalPct + '%';
+
+        els.txtLegTradein.textContent = isKm
+          ? 'ដោះដូរចាស់: $' + fmt(tradeInUsd) + ' (' + tradeInPct + '%)'
+          : 'Trade-In: $' + fmt(tradeInUsd) + ' (' + tradeInPct + '%)';
+
+        els.txtLegGoal.textContent = isKm
+          ? 'គោលដៅបន្ថែម: $' + fmt(remainingGoalUsd) + ' (' + goalPct + '%)'
+          : 'Goal Needed: $' + fmt(remainingGoalUsd) + ' (' + goalPct + '%)';
+
+        els.valRemainingGoal.textContent =
+          '$' + fmt(remainingGoalUsd) + ' (' + fmt(remainingGoalKhr) + ' ៛)';
+
+        // 2. Slider Readouts
+        els.valEarnings.textContent = fmt(state.earnings) + ' KHR';
+        els.valFuel.textContent = fmt(state.fuel) + ' KHR';
+
+        var estKm = Math.round((state.fuel / 1000) * cfg.kmPer1000KhrFuel);
+        els.valDistance.textContent = isKm
+          ? 'ចម្ងាយបើកបរប្រហែល ~' + estKm + ' km/ថ្ងៃ'
+          : 'Est. daily distance ~' + estKm + ' km/day';
+
+        els.valTradein.textContent = '$' + fmt(tradeInUsd);
+        els.valTradeinKhr.textContent = isKm
+          ? 'ស្មើនឹង ' + fmt(tradeInUsd * KHR_PER_USD) + ' KHR'
+          : 'Equals ' + fmt(tradeInUsd * KHR_PER_USD) + ' KHR';
+
+        var dailyGoalUsd = (state.dailyGoal / KHR_PER_USD).toFixed(2);
+        els.valDailyGoal.textContent = isKm
+          ? fmt(state.dailyGoal) + ' KHR / ថ្ងៃ'
+          : fmt(state.dailyGoal) + ' KHR / day';
+
+        els.valDailyGoalUsd.textContent = isKm
+          ? '($' + dailyGoalUsd + ' / ថ្ងៃ តាមរយៈ Grab Wallet / KHQR)'
+          : '($' + dailyGoalUsd + ' / day via Grab Wallet / KHQR)';
+
+        // 3. Daily Cash Flow Comparison (Current Gas vs. 100% Owned EV)
+        var gasGross = state.earnings;
+        var gasComm = Math.round(gasGross * 0.25);
+        var gasFuel = state.fuel;
+        var gasMaint = cfg.gasMaintKhr;
+        var gasNet = gasGross - gasComm - gasFuel - gasMaint;
+
+        // 100% Owned EV: +10% EV dispatch priority, 0 loan payment, low charging & maintenance
+        var evGross = Math.round(gasGross * 1.10);
+        var evComm = Math.round(evGross * 0.25);
+        var evCharge = cfg.evChargeKhr;
+        var evMaint = cfg.evMaintKhr;
+        var evNet = evGross - evComm - evCharge - evMaint;
+
+        var extraDaily = evNet - gasNet;
+        var extraMonthly = extraDaily * 30;
+        var sign = extraDaily >= 0 ? '+' : '';
+
+        els.valExtraDaily.textContent = sign + fmt(extraDaily) + ' KHR';
+        els.valExtraMonthly.textContent = isKm
+          ? sign + fmt(extraMonthly) + ' ៛ / ខែ'
+          : sign + fmt(extraMonthly) + ' KHR / mo';
+
+        els.valGInc.textContent = fmt(gasGross);
+        els.valGComm.textContent = '-' + fmt(gasComm);
+        els.valGFuel.textContent = '-' + fmt(gasFuel);
+        els.valGMaint.textContent = '-' + fmt(gasMaint);
+        els.valGNet.textContent = fmt(gasNet) + ' ៛';
+
+        els.valEInc.textContent = fmt(evGross);
+        els.valEComm.textContent = '-' + fmt(evComm);
+        els.valECharge.textContent = '-' + fmt(evCharge);
+        els.valELoan.textContent = '0 / -' + fmt(evMaint);
+        els.valENet.textContent = fmt(evNet) + ' ៛';
+      }
+
+      // Render Battery Guardrail Status
+      function renderBatteryGuardrail() {
+        var isKm = state.lang === 'km';
+        var soc = state.soc;
+        var isLow = soc < 25;
+
+        els.valSocPill.className = 'soc-pill ' + (isLow ? 'low' : 'safe');
+        els.valSocPill.textContent = isLow
+          ? soc + (isKm ? '% (ថ្មទាប <25%)' : '% (Low <25%)')
+          : soc + (isKm ? '% (ធម្មតា)' : '% (Normal)');
+
+        els.valDispatchMsg.className = 'dispatch-status ' + (isLow ? 'low' : 'safe');
+        if (isLow) {
+          els.valDispatchMsg.innerHTML = isKm
+            ? '⚠️ <strong>បើកដំណើរការការពារអស់ថ្ម (<25%)៖</strong> Grab ផ្អាកការហៅផ្លូវឆ្ងាយជាយក្រុង ហើយផ្តល់តែភ្ញៀវជិតៗដែលមានគោលដៅចុះក្បែរស្ថានីយសាកភ្លើងទំនេរប៉ុណ្ណោះ។'
+            : '⚠️ <strong>Low-Battery Guardrail Active (<25%):</strong> Grab suppresses long suburban rides and only dispatches short inner-city trips ending near an open charging station.';
+        } else {
+          els.valDispatchMsg.innerHTML = isKm
+            ? '✅ <strong>ទទួលការកក់គ្រប់ចម្ងាយ៖</strong> ថ្មនៅច្រើនគ្រប់គ្រាន់ Grab ផ្តល់អាទិភាពការងារជូនអ្នកជាធម្មតា ទាំងក្នុងក្រុង និងជាយក្រុង។'
+            : '✅ <strong>All Rides Active:</strong> Battery is healthy. Grab prioritizes ride requests for you across central and outer Phnom Penh.';
+        }
+      }
+
+      // Render Phnom Penh Charging Hubs
+      function renderHubs() {
+        var isKm = state.lang === 'km';
+        els.hubListContainer.innerHTML = '';
+
+        var selectedHub = HUBS[0];
+
+        HUBS.forEach(function (hub) {
+          if (hub.id === state.selectedHubId) {
+            selectedHub = hub;
+          }
+
+          var item = document.createElement('div');
+          item.className = 'hub-item' + (hub.id === state.selectedHubId ? ' selected' : '');
+
+          var top = document.createElement('div');
+          top.className = 'hub-top';
+
+          var name = document.createElement('div');
+          name.className = 'hub-name';
+          name.textContent = isKm ? hub.nameKm : hub.nameEn;
+
+          var status = document.createElement('span');
+          status.className = 'hub-status' + (hub.busy ? ' busy' : '');
+          status.textContent = isKm ? hub.statusKm : hub.statusEn;
+
+          top.appendChild(name);
+          top.appendChild(status);
+
+          var meta = document.createElement('div');
+          meta.className = 'hub-meta';
+          meta.innerHTML = '<span>⚡ ' + hub.power + '</span><span>💵 ' + hub.rate + '</span>';
+
+          item.appendChild(top);
+          item.appendChild(meta);
+
+          item.addEventListener('click', function () {
+            state.selectedHubId = hub.id;
+            renderHubs();
+          });
+
+          els.hubListContainer.appendChild(item);
+        });
+
+        els.hubDetailName.textContent = isKm ? selectedHub.nameKm : selectedHub.nameEn;
+        els.hubDetailDesc.textContent = isKm ? selectedHub.detailKm : selectedHub.detailEn;
+      }
+
+      // Event Listeners: Language Toggle
+      els.btnLangKm.addEventListener('click', function () {
+        state.lang = 'km';
+        renderTranslations();
+        updateCalculations();
+        renderBatteryGuardrail();
+        renderHubs();
+      });
+
+      els.btnLangEn.addEventListener('click', function () {
+        state.lang = 'en';
+        renderTranslations();
+        updateCalculations();
+        renderBatteryGuardrail();
+        renderHubs();
+      });
+
+      // Event Listeners: Tabs
+      els.tabBtnPlan.addEventListener('click', function () {
+        state.activeTab = 'plan';
+        els.tabBtnPlan.classList.add('active');
+        els.tabBtnInfo.classList.remove('active');
+        els.panelPlan.classList.add('active');
+        els.panelInfo.classList.remove('active');
+      });
+
+      els.tabBtnInfo.addEventListener('click', function () {
+        state.activeTab = 'info';
+        els.tabBtnInfo.classList.add('active');
+        els.tabBtnPlan.classList.remove('active');
+        els.panelInfo.classList.add('active');
+        els.panelPlan.classList.remove('active');
+      });
+
+      // Event Listeners: Vehicle Cards (2W, 3W, 4W)
+      els.vcards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          var vKey = card.getAttribute('data-vehicle');
+          state.vehicle = vKey;
+          els.vcards.forEach(function (c) {
+            c.classList.toggle('active', c.getAttribute('data-vehicle') === vKey);
+          });
+          applyVehicleBounds(vKey, true);
+          updateCalculations();
+        });
+      });
+
+      // Event Listener: Reset Button
+      els.btnReset.addEventListener('click', function () {
+        applyVehicleBounds(state.vehicle, true);
+        updateCalculations();
+      });
+
+      // Event Listeners: Calculator Sliders
+      els.rngEarnings.addEventListener('input', function () {
+        state.earnings = parseInt(this.value, 10);
+        // Keep realistic minimum fuel floor (~14% of earnings)
+        var minRealisticFuel = Math.round((state.earnings * 0.14) / 1000) * 1000;
+        var cfg = VEHICLES[state.vehicle];
+        minRealisticFuel = Math.max(cfg.fuelMin, Math.min(cfg.fuelMax, minRealisticFuel));
+        if (state.fuel < minRealisticFuel) {
+          state.fuel = minRealisticFuel;
+          els.rngFuel.value = state.fuel;
+        }
+        updateCalculations();
+      });
+
+      els.rngFuel.addEventListener('input', function () {
+        state.fuel = parseInt(this.value, 10);
+        updateCalculations();
+      });
+
+      els.rngTradein.addEventListener('input', function () {
+        state.tradeIn = parseInt(this.value, 10);
+        updateCalculations();
+      });
+
+      els.rngDailyGoal.addEventListener('input', function () {
+        state.dailyGoal = parseInt(this.value, 10);
+        updateCalculations();
+      });
+
+      // Event Listener: Battery Guardrail Slider
+      els.rngSoc.addEventListener('input', function () {
+        state.soc = parseInt(this.value, 10);
+        renderBatteryGuardrail();
+      });
+
+      // Initialize App
+      applyVehicleBounds('3w', true);
+      renderTranslations();
+      updateCalculations();
+      renderBatteryGuardrail();
+      renderHubs();
+    });
+  </script>
+</body>
+</html>
